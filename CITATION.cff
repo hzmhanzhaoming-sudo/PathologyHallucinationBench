@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use PathologyHallucinationBench, please cite the preprint below."
+title: PathologyHallucinationBench
+type: software
+authors:
+  - name: PathologyHallucinationBench contributors
+repository-code: "https://github.com/hzmhanzhaoming-sudo/PathologyHallucinationBench"
+preferred-citation:
+  type: article
+  title: "Benchmark accuracy conceals visual and textual vulnerabilities in vision-language models for pathology"
+  authors:
+    - family-names: Han
+      given-names: Zhaoming
+    - family-names: Guo
+      given-names: Linfang
+    - family-names: Liu
+      given-names: Fengchun
+    - family-names: Sun
+      given-names: Xujie
+    - family-names: Cai
+      given-names: Linghan
+    - family-names: Xie
+      given-names: Yu
+    - family-names: Chen
+      given-names: Jingyun
+    - family-names: Wang
+      given-names: Xiaojun
+    - family-names: Li
+      given-names: Hengrui
+    - family-names: Jiang
+      given-names: Songhan
+    - family-names: Chen
+      given-names: Ran
+    - family-names: Chen
+      given-names: Fuqiang
+    - family-names: Wang
+      given-names: Hongpeng
+    - family-names: Feng
+      given-names: Xiaoli
+    - family-names: Zhang
+      given-names: Yongbing
+  journal: arXiv
+  year: 2026
+  doi: 10.48550/arXiv.2612.36374
+  url: "https://arxiv.org/abs/2612.36374"

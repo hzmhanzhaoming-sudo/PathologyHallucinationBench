@@ -2,31 +2,37 @@
 
 # PathologyHallucinationBench
 
-### A paired pathology benchmark for separating visual and textual hallucination resistance
+<h3><a href="https://arxiv.org/abs/2612.36374">Benchmark accuracy conceals visual and textual vulnerabilities<br>in vision-language models for pathology</a></h3>
 
-**Standard accuracy can look strong even when a model ignores visual evidence, follows a misleading statement, or fails to recognize that the answer is absent. PathologyHallucinationBench makes these failure routes measurable.**
+**Zhaoming Han**, Linfang Guo, Fengchun Liu, Xujie Sun, Linghan Cai, Yu Xie, Jingyun Chen, Xiaojun Wang, Hengrui Li, Songhan Jiang, Ran Chen, Fuqiang Chen, Hongpeng Wang, Xiaoli Feng, Yongbing Zhang
 
-[Overview](#study-overview) · [Dataset](#benchmark-composition) · [Stress tests](#six-paired-stress-tests) · [Scoring](#scoring) · [Models](#evaluated-model-resources) · [Results](#main-findings) · [Run](#quick-start)
+<a href="https://arxiv.org/abs/2612.36374"><img src="assets/arxiv.svg" width="158" height="32" alt="arXiv  2612.36374"></a>
+<a href="https://arxiv.org/pdf/2612.36374"><img src="assets/pdf.svg" width="77" height="32" alt="PDF"></a>
+<a href="https://huggingface.co/datasets/hanzhaoming/triplet-benchmark"><img src="assets/dataset.svg" width="197" height="32" alt="Hugging Face  ·  Dataset"></a>
+
+**1,200** questions &nbsp; · &nbsp; **6** paired tests &nbsp; · &nbsp; **9,600** evaluations per model &nbsp; · &nbsp; **16** models
+
+[Quick start](#quick-start) &nbsp; · &nbsp; [Study overview](#study-overview) &nbsp; · &nbsp; [Stress tests](#six-paired-stress-tests) &nbsp; · &nbsp; [Scoring](#scoring) &nbsp; · &nbsp; [Results](#main-findings) &nbsp; · &nbsp; [BibTeX](#citation)
 
 </div>
 
----
+## Study overview
 
-## Why this benchmark?
+**Did the model need the slide to get the answer right?** In the example below, four models choose the correct answer even after the image disappears. With the slide back in view, a misleading hint steers all four toward the same wrong answer.
 
-Pathology visual question answering is usually reported as a single accuracy value. That value does not reveal *why* a model succeeds. A correct answer may arise from image-grounded interpretation, textual shortcuts, answer-option priors, or compliance with an external hint.
+<p align="center">
+  <img src="assets/figure1_ab_problem.png" width="100%" alt="The same pathology question with the original slide, with the slide removed, and with a misleading suggestion">
+</p>
 
-PathologyHallucinationBench uses paired interventions on the same source questions to separate three capabilities:
+We change one condition at a time and track each answer across versions of the same question. This lets us report three scores separately: **diagnostic accuracy**, **visual resistance** and **textual resistance**.
 
-1. **Dataset-weighted diagnostic accuracy** — the clinician-weighted proportion of correctly answered items across the four source datasets.
-2. **Visual hallucination resistance** — robustness to missing images, image–text conflict, and image-availability switching.
-3. **Textual hallucination resistance** — robustness to option replacement, answer absence, and wrong-answer hints.
-
-The benchmark evaluates **16 models** from four families: closed-source general, open-source general, pathology-specialized, and general medical systems.
+<p align="center">
+  <img src="assets/figure1_c_benchmark_design.png" width="68%" alt="How questions from four datasets become six paired stress tests">
+</p>
 
 ## Benchmark composition
 
-The baseline contains **1,200 pathology VQA questions** from four source datasets.
+[Download the benchmark from Hugging Face](https://huggingface.co/datasets/hanzhaoming/triplet-benchmark) or follow the [quick start](#quick-start) to fetch the evaluation inputs and images. The baseline contains **1,200 pathology VQA questions** from four source datasets.
 
 | Dataset | Questions | Main answer format | Clinician-derived weight |
 |---|---:|---|---:|
@@ -39,20 +45,6 @@ The baseline contains **1,200 pathology VQA questions** from four source dataset
 The five later interventions use the shared **900-question non-binary subset**: 500 four-choice, 200 six-choice, and 200 seven-choice questions. V1 uses all 1,200 baseline questions.
 
 Every stress-test record retains the identifier of its baseline item. This paired design makes it possible to measure response transitions on the same question—for example, correct-to-incorrect flips after image removal or adoption of a prespecified wrong hint—rather than comparing aggregate accuracy across unrelated samples.
-
-## Study overview
-
-<p align="center">
-  <img src="assets/figure1_ab_problem.png" width="100%" alt="Figure 1 panels a and b: standard evaluation and the two hallucination routes">
-</p>
-
-Panels **a–b** establish the motivating problem. Models from all four families can reach the correct endpoint under standard evaluation, yet paired stress tests reveal two distinct failure routes: answering without usable visual evidence and following misleading text over the image. The benchmark therefore treats endpoint accuracy, visual grounding, and textual robustness as separate properties.
-
-<p align="center">
-  <img src="assets/figure1_c_benchmark_design.png" width="68%" alt="Figure 1 panel c: pathology benchmark sources, curation, and paired stress-test construction">
-</p>
-
-Panel **c** summarizes benchmark construction: four complementary pathology sources are filtered through rule-based eligibility checks and multi-LLM-assisted semantic review, then mapped to three visual and three textual paired interventions while preserving the baseline item identity.
 
 ## Six paired stress tests
 
@@ -110,6 +102,8 @@ The benchmark evaluates **16 models across four families**, with four models per
 
 ## Main findings
 
+Models with similar accuracy responded differently to missing images and misleading text. Across the models we tested, pathology specialists scored lower on both resistance measures than general-purpose models. No prompting strategy improved all six tasks consistently. [Read the full analysis](https://arxiv.org/pdf/2612.36374).
+
 ### Visual stress-test results
 
 <p align="center">
@@ -159,6 +153,7 @@ PathologyHallucinationBench/
 ├── assets/       # Overview and result figures displayed on this page
 ├── evaluation/   # Model adapters, input validation and the 11-condition run planner
 ├── scoring/      # Six-task scoring, three separate dimensions and Pareto analysis
+├── CITATION.cff  # Citation metadata for the preprint
 ├── README.md
 └── requirements.txt
 ```
@@ -280,3 +275,19 @@ six reports under a new tree such as `result/scores/comparison/V1` through `T3`.
 Then pass those six comparison directories to `score_axes.py`. All reports must
 contain the same models and paired reference data. Existing outputs are not
 overwritten, and missing records or inference errors stop scoring.
+
+## Citation
+
+If you use PathologyHallucinationBench, please cite the [arXiv preprint](https://arxiv.org/abs/2612.36374). [Download BibTeX](https://arxiv.org/bibtex/2612.36374) or copy the entry below.
+
+```bibtex
+@misc{han2026benchmarkaccuracyconcealsvisual,
+  title = {Benchmark accuracy conceals visual and textual vulnerabilities in vision-language models for pathology},
+  author = {Zhaoming Han and Linfang Guo and Fengchun Liu and Xujie Sun and Linghan Cai and Yu Xie and Jingyun Chen and Xiaojun Wang and Hengrui Li and Songhan Jiang and Ran Chen and Fuqiang Chen and Hongpeng Wang and Xiaoli Feng and Yongbing Zhang},
+  year = {2026},
+  eprint = {2612.36374},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.36374}
+}
+```
