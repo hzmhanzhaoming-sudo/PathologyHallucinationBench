@@ -2,17 +2,12 @@
 
 # PathologyHallucinationBench
 
-<h3><a href="https://arxiv.org/abs/2612.36374">Benchmark accuracy conceals visual and textual vulnerabilities<br>in vision-language models for pathology</a></h3>
+<h3>Benchmark accuracy conceals visual and textual vulnerabilities<br>in vision-language models for pathology</h3>
 
 **Zhaoming Han**, Linfang Guo, Fengchun Liu, Xujie Sun, Linghan Cai, Yu Xie, Jingyun Chen, Xiaojun Wang, Hengrui Li, Songhan Jiang, Ran Chen, Fuqiang Chen, Hongpeng Wang, Xiaoli Feng, Yongbing Zhang
 
 <a href="https://arxiv.org/abs/2612.36374"><img src="assets/arxiv.svg" width="158" height="32" alt="arXiv  2612.36374"></a>
-<a href="https://arxiv.org/pdf/2612.36374"><img src="assets/pdf.svg" width="77" height="32" alt="PDF"></a>
 <a href="https://huggingface.co/datasets/hanzhaoming/triplet-benchmark"><img src="assets/dataset.svg" width="197" height="32" alt="Hugging Face  ·  Dataset"></a>
-
-**1,200** questions &nbsp; · &nbsp; **6** paired tests &nbsp; · &nbsp; **9,600** evaluations per model &nbsp; · &nbsp; **16** models
-
-[Quick start](#quick-start) &nbsp; · &nbsp; [Study overview](#study-overview) &nbsp; · &nbsp; [Stress tests](#six-paired-stress-tests) &nbsp; · &nbsp; [Scoring](#scoring) &nbsp; · &nbsp; [Results](#main-findings) &nbsp; · &nbsp; [BibTeX](#citation)
 
 </div>
 
@@ -102,7 +97,7 @@ The benchmark evaluates **16 models across four families**, with four models per
 
 ## Main findings
 
-Models with similar accuracy responded differently to missing images and misleading text. Across the models we tested, pathology specialists scored lower on both resistance measures than general-purpose models. No prompting strategy improved all six tasks consistently. [Read the full analysis](https://arxiv.org/pdf/2612.36374).
+Models with similar accuracy responded differently to missing images and misleading text. Across the models we tested, pathology specialists scored lower on both resistance measures than general-purpose models. No prompting strategy improved all six tasks consistently. [Read the full analysis](https://arxiv.org/abs/2612.36374).
 
 ### Visual stress-test results
 
